@@ -22,11 +22,12 @@ PLUGINLIB_EXPORT_CLASS(my_namespace::MyPlugin, base_class_namespace::PluginBaseC
 2. Create my_plugin.xml file:
 ```xml
 <library path="lib/libmy_package">
-  <class type="my_namespace::MyPlugin" base_class_type="base_class_namespace::PluginBaseClass">
-    <description>
-      MyPlugin: My first plugin
-    </description>
-  </class>
+    <class type="my_namespace::MyPlugin" base_class_type="base_class_namespace::PluginBaseClass">
+        <description>
+            MyPlugin: My first plugin
+        </description>
+    </class>
+    ...
 </library>
 ```
 
@@ -43,6 +44,6 @@ PLUGINLIB_EXPORT_CLASS(my_namespace::MyPlugin, base_class_namespace::PluginBaseC
 4. Add class loader to plugin manager:
 ```c++
   vigir_pluginlib::PluginManager::addPluginClassLoader<PluginBaseClass>("base_class_package", "base_class_namespace::PluginBaseClass");
-```c
+```
 
 Note that there indeed no modifications of base class package needed!
