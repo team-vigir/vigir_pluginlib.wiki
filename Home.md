@@ -20,32 +20,32 @@ How to provide new plugins of your custom package 'my_package'. Steps 1-3 has to
   ```
 
 2. Create my_plugin.xml file:
-```xml
-<library path="lib/libmy_package">
-    <class type="my_namespace::MyPlugin" base_class_type="base_class_namespace::PluginBaseClass">
-        <description>
-            MyPlugin: My awesome first plugin
-        </description>
-    </class>
-    ...
-</library>
-```
+  ```xml
+  <library path="lib/libmy_package">
+      <class type="my_namespace::MyPlugin" base_class_type="base_class_namespace::PluginBaseClass">
+          <description>
+              MyPlugin: My awesome first plugin
+          </description>
+      </class>
+      ...
+  </library>
+  ```
 
 3. Export to ROS Package System by adding into package.xml:
-```xml
-...
-<export>
-    ...
-    <base_class_package plugin="${prefix}/my_plugin.xml" />
-</export>
-...
-```
-See: http://wiki.ros.org/pluginlib/PluginExport
+  ```xml
+  ...
+  <export>
+      ...
+      <base_class_package plugin="${prefix}/my_plugin.xml" />
+  </export>
+  ...
+  ```
+  See: http://wiki.ros.org/pluginlib/PluginExport
 
 4. Add class loader to plugin manager:
-```c++
-  vigir_pluginlib::PluginManager::addPluginClassLoader<PluginBaseClass>("base_class_package", "base_class_namespace::PluginBaseClass");
-```
+  ```c++
+    vigir_pluginlib::PluginManager::addPluginClassLoader<PluginBaseClass>("base_class_package", "base_class_namespace::PluginBaseClass");
+  ```
 
 Note that there indeed no modifications of base class package are needed!
 
