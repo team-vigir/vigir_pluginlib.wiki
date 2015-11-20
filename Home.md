@@ -40,6 +40,7 @@ How to provide new plugins of your custom package 'my_package'. Steps 1-3 has to
   </export>
   ...
   ```
+  Please take note that you can not mixup plugins with base classes from different packages as you have to export for each package separately.
   See: http://wiki.ros.org/pluginlib/PluginExport
 
 4. Add class loader to plugin manager:
