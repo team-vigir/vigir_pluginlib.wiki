@@ -30,6 +30,8 @@ How to provide new plugins of your custom package 'my_package'. Steps 1-3 has to
       ...
   </library>
   ```
+  Please take note that you cannot mixup plugins with base classes from different packages as you have to export for each package separately.
+  See: http://wiki.ros.org/pluginlib/PluginExport
 
 3. Export to ROS Package System by adding into package.xml:
   ```xml
@@ -40,8 +42,7 @@ How to provide new plugins of your custom package 'my_package'. Steps 1-3 has to
   </export>
   ...
   ```
-  Please take note that you can not mixup plugins with base classes from different packages as you have to export for each package separately.
-  See: http://wiki.ros.org/pluginlib/PluginExport
+  Note: The package.xml must directly depend on the base_class_package (build_depend and run_depend). Indirect dependencies won't work.
 
 4. Add class loader to plugin manager:
   ```c++
