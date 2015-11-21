@@ -31,6 +31,7 @@ How to provide new plugins of your custom package 'my_package'. Steps 1-3 has to
   </library>
   ```
   Please take note that you cannot mixup plugins with base classes from different packages as you have to export for each package separately.
+
   See: http://wiki.ros.org/pluginlib/PluginExport
 
 3. Export to ROS Package System by adding into package.xml:
@@ -52,5 +53,7 @@ How to provide new plugins of your custom package 'my_package'. Steps 1-3 has to
 Note that there indeed no modifications of base class package are needed!
 
 Details see here:
+
 http://wiki.ros.org/pluginlib
+
 http://wiki.ros.org/pluginlib/PluginExport
