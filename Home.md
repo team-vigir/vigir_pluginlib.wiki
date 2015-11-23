@@ -57,3 +57,13 @@ Details see here:
 http://wiki.ros.org/pluginlib
 
 http://wiki.ros.org/pluginlib/PluginExport
+
+
+### Troubleshooting
+The vigir_pluginlib uses plugin_lib under the hood where many magic is happening. This can cause many unforeseen issues.
+
+1. MultiLibraryClassLoader blames about not existing library. Example:
+  ```
+  [PluginManager] Plugin (thor_mang_step_plan_msg_plugin) of type_class 'thor_mang_footstep_planning::ThorMangStepPlanMsgPlugin' failed to load for some reason. Error: MultiLibraryClassLoader: Could not create object of class type thor_mang_footstep_planning::ThorMangStepPlanMsgPlugin as no factory exists for it. Make sure that the library exists and was explicitly loaded through MultiLibraryClassLoader::loadLibrary()
+  ```
+  Solution: Ensure all above steps have been done right. Another very weird issue may arise if you try to load plugins from a package A which have been depended from another package B which exports plugins too. NEVER DO THAT!!! As the library from A may be linked into B, while loading library B the libpoco may invoke all PLUGINLIB_EXPORT_CLASS macros from A too. This confuses the class_loaders as all plugins from A seems now to be part of package B.
