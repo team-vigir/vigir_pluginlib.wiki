@@ -50,7 +50,7 @@ How to provide new plugins of your custom package 'my_package'. Steps 1-3 has to
     vigir_pluginlib::PluginManager::addPluginClassLoader<PluginBaseClass>("base_class_package", "base_class_namespace::PluginBaseClass");
   ```
 
-Note that there indeed no modifications of base class package are needed!
+Note that there are indeed no modifications of base class package needed!
 
 Details see here:
 
